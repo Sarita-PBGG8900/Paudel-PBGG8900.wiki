@@ -1,1 +1,4 @@
-HW1
+Command
+mkdir Exercise 1
+cd Exercise 1
+
