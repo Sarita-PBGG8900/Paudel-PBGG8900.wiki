@@ -27,8 +27,26 @@ grep -c ">" Fasta_2.txt.txt
 ```
 nano script.sh
 ```
+```
+#!/bin/bash
 
+# Loop through all .txt files
+for file in *.txt
+do
+    if [ -f "$file" ]; then
+        count=$(grep -c "^>" "$file")
+        echo "$file : $count sequences"
+    fi
+done
+```
+### Note: Above script copied from `ChatGPT`
 ## Run the script: `bash script.sh`
+```
+bash script.sh
+```
+### Output 
+#### Fasta_1.txt.txt : 11 sequences
+#### Fasta_2.txt.txt : 4 sequences
 
 
 
