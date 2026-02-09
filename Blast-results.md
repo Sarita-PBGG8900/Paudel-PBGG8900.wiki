@@ -25,3 +25,20 @@ Make read, write, and execute
 ```
 chmod 777 mgProteome.fasta
 ```
+loading the blast program
+```
+module avail blast
+module load BLAST+/2.16.0-gompi-2024a
+```
+
+make database for `zebrafish.1.protein.faa`
+```
+makeblastdb -in zebrafish_proteins.fasta -dbtype prot -out zebrafishDB -parse_seqids
+```
+```
+chmod 777 zebrafishDB.*
+```
+8. Run blast to compare "mgProteome.fasta" peptide sequence to Zebrafish database.
+```
+blastp -query mgProteome.fasta -db zebrafishDB -out mg_vs_zebrafish.tsv -outfmt 6
+```
