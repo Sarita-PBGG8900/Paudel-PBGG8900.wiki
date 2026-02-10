@@ -42,3 +42,13 @@ chmod 777 zebrafishDB.*
 ```
 blastp -query mgProteome.fasta -db zebrafishDB -out mg_vs_zebrafish.tsv -outfmt 6
 ```
+Discuss the results
+
+Run the commands in "Diamond"
+```
+wget http://github.com/bbuchfink/diamond/releases/download/v2.1.21/diamond-linux64.tar.gz
+tar xzf diamond-linux64.tar.gz
+./diamond makedb --in zebrafish.1.protein.faa -d reference
+./diamond blastp -q mgProteome.fasta -d reference -o results.tsv -f 6
+```
+Reported 699 pairwise alignments, 699 HSPs. 121 queries aligned.
