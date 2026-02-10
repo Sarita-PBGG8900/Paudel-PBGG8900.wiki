@@ -44,6 +44,7 @@ blastp -query mgProteome.fasta -db zebrafishDB -out mg_vs_zebrafish.tsv -outfmt 
 
 Count how many hits are in the output file from `BLAST` 
 ```
+head mg_vs_zebrafish.tsv
 wc -l mg_vs_zebrafish.tsv
 ```
 Output: 11611
@@ -59,6 +60,7 @@ Reported 699 pairwise alignments, 699 HSPs. 121 queries aligned.
 
 Count how many hits are in the output file `results.tsv` from `DIAMOND`
 ```
+head results.tsv
 wc -l results.tsv
 ```
 Output: 699
