@@ -33,7 +33,7 @@ module load BLAST+/2.16.0-gompi-2024a
 
 make database for `zebrafish.1.protein.faa`
 ```
-makeblastdb -in zebrafish_proteins.fasta -dbtype prot -out zebrafishDB -parse_seqids
+makeblastdb -in zebrafish.1.protein.faa -dbtype prot -out zebrafishDB -parse_seqids
 ```
 ```
 chmod 777 zebrafishDB.*
