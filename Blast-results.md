@@ -1,4 +1,4 @@
-Codes used for blast 
+## Codes used for blast 
 working directory 
 ```
 /scratch/sp66927/lab/commandline_2
@@ -16,7 +16,6 @@ Make read, write, and execute
 ```
 chmod 777 zebrafish.1.protein.faa
 ```
-
 Copy the "mgProteome.fasta" peptide sequence for comparison
 ```
 cp /work/pbgg8900/instructor_data/mgProteome.fasta .
@@ -25,13 +24,12 @@ Make read, write, and execute
 ```
 chmod 777 mgProteome.fasta
 ```
-loading the blast program
+Loading the blast program
 ```
 module avail blast
 module load BLAST+/2.16.0-gompi-2024a
 ```
-
-make database for `zebrafish.1.protein.faa`
+Make database for `zebrafish.1.protein.faa`
 ```
 makeblastdb -in zebrafish.1.protein.faa -dbtype prot -out zebrafishDB -parse_seqids
 ```
@@ -42,11 +40,13 @@ chmod 777 zebrafishDB.*
 ```
 blastp -query mgProteome.fasta -db zebrafishDB -out mg_vs_zebrafish.tsv -outfmt 6
 ```
-Discuss the results
-count how many hits in output file from `BLAST` 
+## Discuss the results
+
+Count how many hits are in the output file from `BLAST` 
 ```
 wc -l mg_vs_zebrafish.tsv
 ```
+Output: 11611
 
 Run the commands in "Diamond"
 ```
@@ -56,11 +56,12 @@ tar xzf diamond-linux64.tar.gz
 ./diamond blastp -q mgProteome.fasta -d reference -o results.tsv -f 6
 ```
 Reported 699 pairwise alignments, 699 HSPs. 121 queries aligned.
-count how many hits in the output file `results.tsv` from `DIAMOND`
+Count how many hits are in the output file `results.tsv` from `DIAMOND`
 ```
 wc -l results.tsv
 ```
-keep high-density matches greater than or equal to 50 %
+Output: 699
+Keep high-density matches greater than or equal to 50 %
 ```
 awk '$3 >= 50' results.tsv > diamond_high_identity.tsv
 wc -l diamond_high_identity.tsv 
@@ -70,4 +71,4 @@ awk '$3 >= 50' results.tsv > blast_high_identity.tsv
 wc -l blast_high_identity.tsv 
 ```
 Output
-269 high density matches greater than or equal to 50 % using `BLAST` software while only 23 matches using `DIAMOND`
+269 high-density matches greater than or equal to 50 % using `BLAST` software, while only 23 matches using `DIAMOND`
