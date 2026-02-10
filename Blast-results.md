@@ -43,6 +43,10 @@ chmod 777 zebrafishDB.*
 blastp -query mgProteome.fasta -db zebrafishDB -out mg_vs_zebrafish.tsv -outfmt 6
 ```
 Discuss the results
+count how many hits in output file from `BLAST` 
+```
+wc -l mg_vs_zebrafish.tsv
+```
 
 Run the commands in "Diamond"
 ```
@@ -52,3 +56,18 @@ tar xzf diamond-linux64.tar.gz
 ./diamond blastp -q mgProteome.fasta -d reference -o results.tsv -f 6
 ```
 Reported 699 pairwise alignments, 699 HSPs. 121 queries aligned.
+count how many hits in the output file `results.tsv` from `DIAMOND`
+```
+wc -l results.tsv
+```
+keep high-density matches greater than or equal to 50 %
+```
+awk '$3 >= 50' results.tsv > diamond_high_identity.tsv
+wc -l diamond_high_identity.tsv 
+```
+```
+awk '$3 >= 50' results.tsv > blast_high_identity.tsv
+wc -l blast_high_identity.tsv 
+```
+Output
+269 high density matches greater than or equal to 50 % using `BLAST` software while only 23 matches using `DIAMOND`
