@@ -1,5 +1,5 @@
 ## Codes used for blast 
-working directory 
+Working directory 
 ```
 /scratch/sp66927/lab/commandline_2
 ```
@@ -40,7 +40,7 @@ chmod 777 zebrafishDB.*
 ```
 blastp -query mgProteome.fasta -db zebrafishDB -out mg_vs_zebrafish.tsv -outfmt 6
 ```
-## Discuss the results
+9. Discuss the results
 
 Count how many hits are in the output file from `BLAST` 
 ```
@@ -48,7 +48,7 @@ wc -l mg_vs_zebrafish.tsv
 ```
 Output: 11611
 
-Run the commands in "Diamond"
+10. Run the commands in "Diamond"
 ```
 wget http://github.com/bbuchfink/diamond/releases/download/v2.1.21/diamond-linux64.tar.gz
 tar xzf diamond-linux64.tar.gz
@@ -56,6 +56,7 @@ tar xzf diamond-linux64.tar.gz
 ./diamond blastp -q mgProteome.fasta -d reference -o results.tsv -f 6
 ```
 Reported 699 pairwise alignments, 699 HSPs. 121 queries aligned.
+
 Count how many hits are in the output file `results.tsv` from `DIAMOND`
 ```
 wc -l results.tsv
@@ -70,5 +71,4 @@ wc -l diamond_high_identity.tsv
 awk '$3 >= 50' results.tsv > blast_high_identity.tsv
 wc -l blast_high_identity.tsv 
 ```
-Output
-269 high-density matches greater than or equal to 50 % using `BLAST` software, while only 23 matches using `DIAMOND`
+Output: 269 high-density matches (greater than or equal to 50 % ) using `BLAST` software, while only 23 matches using `DIAMOND`. I observed more matches in `Blast`. It took me longer than expected to receive the results from `BLAST' than 'DIAMOND`.
