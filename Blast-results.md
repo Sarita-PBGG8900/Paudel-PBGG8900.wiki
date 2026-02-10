@@ -24,19 +24,19 @@ Make read, write, and execute
 ```
 chmod 777 mgProteome.fasta
 ```
-Loading the blast program
+6. Loading the blast program
 ```
 module avail blast
 module load BLAST+/2.16.0-gompi-2024a
 ```
-Make database for `zebrafish.1.protein.faa`
+7. Make a database for `zebrafish.1.protein.faa`
 ```
 makeblastdb -in zebrafish.1.protein.faa -dbtype prot -out zebrafishDB -parse_seqids
 ```
 ```
 chmod 777 zebrafishDB.*
 ```
-8. Run blast to compare "mgProteome.fasta" peptide sequence to Zebrafish database.
+8. Run `BLAST` to compare the "mgProteome.fasta" peptide sequence to the Zebrafish database.
 ```
 blastp -query mgProteome.fasta -db zebrafishDB -out mg_vs_zebrafish.tsv -outfmt 6
 ```
@@ -62,7 +62,9 @@ Count how many hits are in the output file `results.tsv` from `DIAMOND`
 wc -l results.tsv
 ```
 Output: 699
-Keep high-density matches greater than or equal to 50 %
+
+Count high-density matches greater than or equal to 50 % using `DIAMOND` vs `BLAST`
+
 ```
 awk '$3 >= 50' results.tsv > diamond_high_identity.tsv
 wc -l diamond_high_identity.tsv 
