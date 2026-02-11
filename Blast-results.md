@@ -1,55 +1,55 @@
 ## Codes used for blast 
-Working directory 
+### Working directory 
 ```
 /scratch/sp66927/lab/commandline_2
 ```
-6. Download the Zebrafish protein sequences.
+## 5. Download the Zebrafish protein sequences.
 
 ```
 curl -o zebrafish.1.protein.faa.gz -L https://osf.io/68mgf/download
 ```
-Unzip/Decompress the file
+### Unzip/Decompress the file
 ```
 gunzip zebrafish.1.protein.faa.gz
 ```
-Make read, write, and execute
+### Make read, write, and execute
 ```
 chmod 777 zebrafish.1.protein.faa
 ```
-Copy the "mgProteome.fasta" peptide sequence for comparison
+### Copy the "mgProteome.fasta" peptide sequence for comparison
 ```
 cp /work/pbgg8900/instructor_data/mgProteome.fasta .
 ```
-Make read, write, and execute
+### Make read, write, and execute
 ```
 chmod 777 mgProteome.fasta
 ```
-6. Loading the blast program
+## 6. Loading the blast program
 ```
 module avail blast
 module load BLAST+/2.16.0-gompi-2024a
 ```
-7. Make a database for `zebrafish.1.protein.faa`
+## 7. Make a database for `zebrafish.1.protein.faa`
 ```
 makeblastdb -in zebrafish.1.protein.faa -dbtype prot -out zebrafishDB -parse_seqids
 ```
 ```
 chmod 777 zebrafishDB.*
 ```
-8. Run `BLAST` to compare the "mgProteome.fasta" peptide sequence to the Zebrafish database.
+## 8. Run `BLAST` to compare the "mgProteome.fasta" peptide sequence to the Zebrafish database.
 ```
 blastp -query mgProteome.fasta -db zebrafishDB -out mg_vs_zebrafish.tsv -outfmt 6
 ```
-9. Discuss the results
+## 9. Discuss the results
 
-Count how many hits are in the output file from `BLAST` 
+### Count how many hits are in the output file from `BLAST` 
 ```
 head mg_vs_zebrafish.tsv
 wc -l mg_vs_zebrafish.tsv
 ```
-Output: 11611
+#### Output: 11611
 
-10. Run the commands in "Diamond"
+## 10. Run the commands in "Diamond"
 ```
 wget http://github.com/bbuchfink/diamond/releases/download/v2.1.21/diamond-linux64.tar.gz
 tar xzf diamond-linux64.tar.gz
@@ -58,14 +58,14 @@ tar xzf diamond-linux64.tar.gz
 ```
 Reported 699 pairwise alignments, 699 HSPs. 121 queries aligned.
 
-Count how many hits are in the output file `results.tsv` from `DIAMOND`
+### Count how many hits are in the output file `results.tsv` from `DIAMOND`
 ```
 head results.tsv
 wc -l results.tsv
 ```
-Output: 699
+#### Output: 699
 
-Count high-density matches greater than or equal to 50 % using `DIAMOND` vs `BLAST`
+### Count high-density matches greater than or equal to 50 % using `DIAMOND` vs `BLAST`
 
 ```
 awk '$3 >= 50' results.tsv > diamond_high_identity.tsv
@@ -75,4 +75,4 @@ wc -l diamond_high_identity.tsv
 awk '$3 >= 50' results.tsv > blast_high_identity.tsv
 wc -l blast_high_identity.tsv 
 ```
-Output: 269 high-density matches (greater than or equal to 50 % ) using `BLAST` software, while only 23 matches using `DIAMOND`. I observed more matches in `Blast`. It took me longer than expected to receive the results from `BLAST' than 'DIAMOND`.
+#### Output: 269 high-density matches (greater than or equal to 50 % ) using `BLAST` software, while only 23 matches using `DIAMOND`. I observed more matches in `Blast`. It took me longer than expected to receive the results from `BLAST' than 'DIAMOND`.
