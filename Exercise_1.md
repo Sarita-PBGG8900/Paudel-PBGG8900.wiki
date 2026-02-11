@@ -28,6 +28,11 @@ nano script.sh
 ```
 ```
 #!/bin/bash
+#SBATCH --partition=batch
+#SBATCH --job-name=test
+#SBATCH --ntasks=1
+#SBATCH --time=1:00:00
+#SBATCH --mem=2gb
 
 # Loop through all .txt files
 for file in *.txt
@@ -41,9 +46,9 @@ done
 #### Note: The above script for the shell was copied from `ChatGPT`.
 ### Run the script: `bash script.sh`
 ```
-bash script.sh
+sbatch script.sh
 ```
-#### Output 
+#### Output: slurm-2392.out
 ##### Fasta_1.txt.txt : 11 sequences
 ##### Fasta_2.txt.txt : 4 sequences
 
