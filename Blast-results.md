@@ -1,4 +1,6 @@
 ## Codes used for blast 
+#### Notes: I used `ChatGPT` for some code.
+
 ### Working directory 
 ```
 /scratch/sp66927/lab/commandline_2
@@ -33,14 +35,13 @@ module load BLAST+/2.16.0-gompi-2024a
 ```
 makeblastdb -in zebrafish.1.protein.faa -dbtype prot -out zebrafishDB -parse_seqids
 ```
-```
-chmod 777 zebrafishDB.*
-```
 ## 8. Run `BLAST` to compare the "mgProteome.fasta" peptide sequence to the Zebrafish database.
 ```
 blastp -query mgProteome.fasta -db zebrafishDB -out mg_vs_zebrafish.tsv -outfmt 6
 ```
-## 9. Discuss the results
+## 9. Discuss the results 
+
+### I only counted how many hits are in the output file using `BLAST`
 
 ### Count how many hits are in the output file from `BLAST` 
 ```
@@ -76,3 +77,5 @@ awk '$3 >= 50' results.tsv > blast_high_identity.tsv
 wc -l blast_high_identity.tsv 
 ```
 #### Output: 269 high-density matches (greater than or equal to 50 % ) using `BLAST` software, while only 23 matches using `DIAMOND`. I observed more matches in `Blast`. It took me longer than expected to receive the results from `BLAST' than 'DIAMOND`.
+
+#### The commands for `BLAST` and `DIAMOND` were also written in shell scripts named `blast.sh` and `diamond.sh`, located in the directory `/scratch/sp66927/lab/commandline_2`.
