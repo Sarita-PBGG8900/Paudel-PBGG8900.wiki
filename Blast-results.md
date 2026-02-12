@@ -115,6 +115,7 @@ sbatch  blast.sh
 #SBATCH --output=%x.%j.out            # Standard output log
 #SBATCH --error=%x.%j.err             # Standard error log
 
+cd /scratch/sp66927/lab/commandline_2
 module avail diamond
 module load DIAMOND/2.1.15-GCC-13.3.0 (D) 
 
@@ -124,5 +125,8 @@ module load DIAMOND/2.1.15-GCC-13.3.0 (D)
 wc -l results.tsv
 awk '$3 >= 50' results.tsv > diamond_high_identity.tsv
 wc -l diamond_high_identity.tsv 
+```
+```
+sbatch diamond.sh
 ```
 
