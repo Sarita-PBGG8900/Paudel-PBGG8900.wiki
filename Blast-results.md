@@ -112,8 +112,8 @@ sbatch  blast.sh
 #SBATCH --ntasks=1                    # Run on a single CPU
 #SBATCH --mem=10gb                     # Job memory request
 #SBATCH --time=02:00:00               # Time limit hrs:min:sec
-#SBATCH --output=%x.%j.out            # Standard output log
-#SBATCH --error=%x.%j.err             # Standard error log
+#SBATCH --output=%x.%j.out1            # Standard output log
+#SBATCH --error=%x.%j.err1             # Standard error log
 
 cd /scratch/sp66927/lab/commandline_2
 module avail diamond
