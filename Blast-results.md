@@ -117,7 +117,7 @@ sbatch  blast.sh
 
 cd /scratch/sp66927/lab/commandline_2
 module avail diamond
-module load DIAMOND/2.1.15-GCC-13.3.0 (D) 
+module load DIAMOND/2.1.15-GCC-13.3.0 
 
 ./diamond makedb --in zebrafish.1.protein.faa -d reference
 ./diamond blastp -q mgProteome.fasta -d reference -o results.tsv -f 6
