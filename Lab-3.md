@@ -16,6 +16,9 @@ cd SRR7774156
 /scratch/sp66927/lab/SRR7774156
 prefetch SRR7774156
 fasterq-dump --split-files SRR7774156.sra
+interact
 ```
 Forward and reverse pair for running ..._1.fastq and ..._2.fastq
+SRR7774156_1.fastq
+SRR7774156_2.fastq
 
