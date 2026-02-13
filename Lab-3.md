@@ -8,11 +8,14 @@ Phred score: above 30, good; below 30, red, not good; cannot be rectified by bio
 GC content: too high, skewed, not good
 N content: no color ambiguous, will show N content, not common now, flat line if then good
 ## MultiQC
-If all green then good.
+If all green, then good.
 
 ```
 /scratch/sp66927/lab
-
+cd SRR7774156
+/scratch/sp66927/lab/SRR7774156
+prefetch SRR7774156
+fasterq-dump --split-files SRR7774156.sra
 ```
 
 
