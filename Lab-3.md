@@ -1,5 +1,17 @@
-codes
+# codes used in lab 03
 ```
 md5sum arabidopsis.fa
 ```
-## e980217d80fec4f81ad847efe405b002  arabidopsis.fa
+e980217d80fec4f81ad847efe405b002  arabidopsis.fa
+
+Phred score: above 30, good; below 30, red, not good; cannot be rectified by bioinformatics analysis, such result will obtain if library preparation by done our self) 
+GC content: too high, skewed, not good
+N content: no color ambiguous, will show N content, not common now, flat line if then good
+## MultiQC
+If all green then good.
+
+```
+/scratch/sp66927/lab
+```
+
+
