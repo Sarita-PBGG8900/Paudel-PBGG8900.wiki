@@ -22,3 +22,7 @@ Forward and reverse pair for running ..._1.fastq and ..._2.fastq
 SRR7774156_1.fastq
 SRR7774156_2.fastq
 
+```
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_1_fastqc.html/ .
+```
+
