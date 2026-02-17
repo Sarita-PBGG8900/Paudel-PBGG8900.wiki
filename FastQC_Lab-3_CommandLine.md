@@ -4,10 +4,10 @@ md5sum arabidopsis.fa
 ```
 e980217d80fec4f81ad847efe405b002  arabidopsis.fa
 
-### Phred score: above 30, good; below 30, red, not good; cannot be rectified by bioinformatics analysis, such a result will be obtained if library preparation is done by ourselves.
-### GC content: If GC content is too high, the graph looks skewed and not good.
-### N content: No color ambiguity, show N content, not common now, flat line if then good.
-### MultiQC: If all green, then good.
+Phred score: above 30, good; below 30, red, not good; cannot be rectified by bioinformatics analysis, such a result will be obtained if library preparation is done by ourselves.
+ GC content: If GC content is too high, the graph looks skewed and not good.
+ N content: No color ambiguity, show N content, not common now, flat line if then good.
+ MultiQC: If all green, then good.
 
 ```
 /scratch/sp66927/lab
