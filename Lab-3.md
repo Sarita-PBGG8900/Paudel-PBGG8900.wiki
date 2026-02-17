@@ -23,6 +23,9 @@ SRR7774156_1.fastq
 SRR7774156_2.fastq
 
 ```
-scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_1_fastqc.html/ .
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_1_fastqc.html / .
 ```
-
+`/Users/ugawoody/Desktop`: directory where I downloaded the .html file, and from this directory, I moved to PBGG8900. I used the following command 
+```
+mv SRR7774156_1_fastqc.html  /Users/ugawoody/Desktop/PBGG8900
+```
