@@ -1,0 +1,35 @@
+# Codes used in lab 03 for fastQC
+```
+md5sum arabidopsis.fa
+```
+e980217d80fec4f81ad847efe405b002  arabidopsis.fa
+
+### Phred score: above 30, good; below 30, red, not good; cannot be rectified by bioinformatics analysis, such a result will be obtained if library preparation is done by ourselves.
+### GC content: If GC content is too high, the graph looks skewed and not good.
+### N content: No color ambiguity, show N content, not common now, flat line if then good.
+### MultiQC: If all green, then good.
+
+```
+/scratch/sp66927/lab
+cd SRR7774156
+/scratch/sp66927/lab/SRR7774156
+prefetch SRR7774156
+fasterq-dump --split-files SRR7774156.sra
+interact
+module load FastQC/0.12.1-Java-11
+fastqc –o results SRR7774156_1.fastq
+```
+### Forward and reverse pair for running `SRR7774156_1.fastq` and `SRR7774156_2.fastq` files name.
+
+Output in html format.  `SRR7774156_1_fastqc.html` 
+
+## Export the results on your local computer `/Users/ugawoody/Desktop`  from `/scratch/sp66927/lab/SRR7774156`to view the results.
+
+```
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_1_fastqc.html / .
+```
+
+Move the `html` from the `/Users/ugawoody/Desktop` directory to PBGG8900.
+```
+mv SRR7774156_1_fastqc.html  /Users/ugawoody/Desktop/PBGG8900
+```
