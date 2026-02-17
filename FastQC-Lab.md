@@ -21,9 +21,7 @@ cd /scratch/sp66927/lab/SRR7774156
 module load FastQC/0.12.1-Java-11
 fastqc –o results SRR7774156_2.fastq
 ```
-```
-<span style="color:red;">This text is red</span>
-```
+
 ### Move the `SRR7774156_2_fastqc.html` file from the teaching cluster `/scratch/sp66927/lab/SRR7774156`to the local computer `/Users/ugawoody/Desktop/PBGG8900`.
 ```
 scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_2_fastqc.html / .
