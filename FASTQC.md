@@ -1,1 +1,1 @@
-# Codes used for the FastQC
+# # Codes used for the FastQC
