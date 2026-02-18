@@ -11,6 +11,10 @@ module load
 ml MultiQC/1.28-foss-2024a
 multiqc .
 ```
+The above command did not work for me, so I again moved the two HTML files in original directory `SRR7774156` and ran the `multiqc .` and obtained the multiQC report.
+```
+multiqc .
+```
 
 
 
