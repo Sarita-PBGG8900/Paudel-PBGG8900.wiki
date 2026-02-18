@@ -7,6 +7,9 @@
 mkdir mutltiQC
 mv SRR7774156_1_fastqc.html SRR7774156_2_fastqc.html mutltiQC
 cd mutltiQC
+module load 
+ml MultiQC/1.28-foss-2024a
+multiqc .
 ```
 
 
