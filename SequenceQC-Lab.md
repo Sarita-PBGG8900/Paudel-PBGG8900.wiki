@@ -23,7 +23,21 @@ multiqc .
 nano rose.txt
 nano download_script.sh
 ```
+```
+#!/bin/bash
+#SBATCH --job-name=SRA
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=10gb
+#SBATCH --time=08:00:00
+#SBATCH --output=SRA.%j.out
+#SBATCH --error=SRA.%j.err
 
+ml SRA-Toolkit/3.2.0-gompi-2024a 
+prefetch --option-file rose.txt 
+```
 
 
 # 4. Run QC analysis on the files to generate the report.
