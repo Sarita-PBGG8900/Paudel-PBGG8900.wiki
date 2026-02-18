@@ -11,6 +11,7 @@ Phred score: above 30, good; below 30, red, not good; cannot be rectified by bio
 
 ```
 /scratch/sp66927/lab
+module spider SRA toolkit (how many versions of toolikit)
 cd SRR7774156
 /scratch/sp66927/lab/SRR7774156
 prefetch SRR7774156
