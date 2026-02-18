@@ -19,7 +19,9 @@ multiqc .
 
 
 # 2. Export the multiqc report to your local computer.
-
+```
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_2_fastqc.html / .
+```
 
 # 3. Download the data for genome assembly from the following link:[NCBI Link](https://www.ncbi.nlm.nih.gov/sra/?term=SRP511807)
 
