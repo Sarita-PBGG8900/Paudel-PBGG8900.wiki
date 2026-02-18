@@ -1,3 +1,7 @@
+```
+/scratch/sp66927/lab/SRR7774156
+```
+
 # 1. Run multiqc on last weeks data.
 
 
