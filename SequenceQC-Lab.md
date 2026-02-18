@@ -19,4 +19,11 @@ multiqc .
 
 # 3. Download the data for genome assembly from the following link:[NCBI Link](https://www.ncbi.nlm.nih.gov/sra/?term=SRP511807)
 
+```
+nano rose.txt
+nano download_script.sh
+```
+
+
+
 # 4. Run QC analysis on the files to generate the report.
