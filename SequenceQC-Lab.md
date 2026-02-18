@@ -3,9 +3,15 @@
 ```
 
 # 1. Run multiqc on last weeks data.
+```
+mkdir mutltiQC
+mv SRR7774156_1_fastqc.html SRR7774156_2_fastqc.html mutltiQC
+cd mutltiQC
+```
 
 
-# 2. Export the multiqc report to you local computer.
+
+# 2. Export the multiqc report to your local computer.
 
 
 # 3. Download the data for genome assembly from the following link:[NCBI Link](https://www.ncbi.nlm.nih.gov/sra/?term=SRP511807)
