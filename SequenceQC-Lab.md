@@ -24,6 +24,12 @@ nano rose.txt
 nano download_script.sh
 ```
 ```
+SRX24805347
+SRX24803190
+SRX24803145
+```
+
+```
 #!/bin/bash
 #SBATCH --job-name=SRA
 #SBATCH --partition=batch
