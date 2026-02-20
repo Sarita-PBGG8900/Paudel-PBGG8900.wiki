@@ -33,3 +33,7 @@ Run longqc on subset Pacbio dataset
 Run Jellyfish on the subset illumina dataset
 
 Export the .histo file onto your local computer.
+
+```
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_2_fastqc.html / .
+```
