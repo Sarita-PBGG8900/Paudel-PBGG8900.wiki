@@ -1,29 +1,35 @@
+# Codes used for Jellyfish and Genomescope Lab
+
+## Working Directory
+## 1. Make 2 new folders named: LongQC and Jellyfish
 ```
 cd /scratch/sp66927
 mkdir LongQC
 mkdir Jellyfish
 /scratch/sp66927/lab
 ```
-2. Get into interactive mode (Use an interactive node for batch script analyses, and exit once finished. For LongQC, work in an interactive node, while Jellyfish can be run without one.)
+## 2. Get into interactive mode (Use an interactive node for batch script analyses, and exit once finished. For LongQC, work in an interactive node, while Jellyfish can be run without one.)
 ```
 interact -c 4 --mem=40g
 ```
-3. Copy the subset datasets from the instructor's folder.
-
-```
-cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Pacbio_Data/subset_SRR29286022.fastq .
-```
-
-* Pacbio subset data from Genome_Assembly_Data folder
+## 3. Copy the subset datasets from the instructor's folder.
 
 ```
 cd LongQC
 ```
+
+```
+cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Pacbio_Data/subset_SRR29286022.fastq .
+```
+## Run longqc on subset Pacbio dataset
+
+###  Pacbio subset data from Genome_Assembly_Data folder (Run in interactive node)
+
 ```
 singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py sampleqc -x pb-sequel -o longqc_output subset_SRR29286022.fastq
 ```
 
-From ChatGPT, I have copied the following commands that work for me for the PacBio subset. You can use either interactive mode or batch job to complete the PacBio task.
+### From ChatGPT, I have copied the following commands that work for me for the PacBio subset. You can use either interactive mode or batch job to complete the PacBio task.
 
 ```
 singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py \
@@ -33,24 +39,26 @@ sampleqc \
 subset_SRR29286022.fastq
 ```
 
-Export the `web_summary.html` file onto your local computer and navigate the report.
+### Export the `web_summary.html` file onto your local computer and navigate the report.
 
 ```
 scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/LongQC/longqc_output/web_summary.html / .
 ```
 
-* Jellyfish datasets from the Jellyfish folder 
+## Run Jellyfish on the subset illumina dataset
+
+### Jellyfish datasets from the Jellyfish folder 
 ```
 cd jellyfish
 nano jelly_fish.sh
 ```
+### Codes to be in batch script
 ```
 ml Jellyfish/2.3.1-GCC-13.3.0
 jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads.jf
 jellyfish histo reads.jf > reads.histo
 ```
-Batch script for jellyfish
-
+### Batch job
 ```
 #!/bin/bash
 #SBATCH --job-name=Jelly_fish
@@ -69,17 +77,12 @@ jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads.jf
 jellyfish histo reads.jf > reads.histo
 ```
 
-Run longqc on subset Pacbio dataset
-
-Run Jellyfish on the subset illumina dataset
-
-Export the `.histo` file onto your local computer.
+### Export the `.histo` file onto your local computer `/Desktop/PBGG8900`.
 
 ```
 cd /Desktop/PBGG8900
 ```
-
 ```
 scp sp66927@txfer.gacrc.uga.edu://scratch/sp66927/lab/Jellyfish/reads.histo / . 
 ```
-Open in 
+### Navigate to [Genomescope](http://genomescope.org/)
