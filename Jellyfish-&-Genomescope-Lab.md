@@ -9,6 +9,10 @@ mkdir Jellyfish
 interact -c 4 --mem=40g
 ```
 3. Copy the subset datasets from the instructor's folder.
+```
+cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Pacbio_Data/subset_SRR29286022.fastq .
+```
+
 
 * Pacbio subset data from Genome_Assembly_Data folder
 
