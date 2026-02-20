@@ -4,6 +4,8 @@ cd ./workDir
 ```
 ```
 /home/sp66927/workDir/tea
+
+/home/sp66927/workDir/tea/Illumina_Seq_Data_Tea
 ```
 ## To move folder from local computer to sapelo2 cluster
 
