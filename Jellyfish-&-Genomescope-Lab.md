@@ -35,5 +35,9 @@ Run Jellyfish on the subset illumina dataset
 Export the .histo file onto your local computer.
 
 ```
+cd /Desktop/PBGG8900
+```
+
+```
 scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_2_fastqc.html / .
 ```
