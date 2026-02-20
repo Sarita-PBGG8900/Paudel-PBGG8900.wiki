@@ -86,3 +86,4 @@ cd /Desktop/PBGG8900
 scp sp66927@txfer.gacrc.uga.edu://scratch/sp66927/lab/Jellyfish/reads.histo / . 
 ```
 ### Navigate to [Genomescope](http://genomescope.org/)
+
