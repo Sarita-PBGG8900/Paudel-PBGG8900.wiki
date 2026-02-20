@@ -87,3 +87,10 @@ scp sp66927@txfer.gacrc.uga.edu://scratch/sp66927/lab/Jellyfish/reads.histo / .
 ```
 ### Navigate to [Genomescope](http://genomescope.org/)
 
+# Homework
+## Run Genomescope on Illumina data of Cherokee Rose
+```
+Path to dataset
+/work/pbgg8900/instructor_data/Genome_Assembly_Data/Illumina_Data
+```
+
