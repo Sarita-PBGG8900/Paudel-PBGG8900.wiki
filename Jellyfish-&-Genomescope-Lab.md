@@ -23,6 +23,14 @@ singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py \
                                           -o longqc_output \
                                           subset_SRR29286022.fastq
 ```
+From chatgpt that works for me (either interactive mode or batch job) no other option
+```
+singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py \
+sampleqc \
+-x pb-sequel \
+-o longqc_output \
+subset_SRR29286022.fastq
+```
 
 * Jellyfish datasets from Jellyfish folder
 
