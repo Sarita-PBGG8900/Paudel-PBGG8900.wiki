@@ -4,26 +4,27 @@ mkdir LongQC
 mkdir Jellyfish
 /scratch/sp66927/lab
 ```
-2. Get into interactive mode
+2. Get into interactive mode (Use an interactive node for batch script analyses, and exit once finished. For LongQC, work in an interactive node, while Jellyfish can be run without one.)
 ```
 interact -c 4 --mem=40g
 ```
 3. Copy the subset datasets from the instructor's folder.
+
 ```
 cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Pacbio_Data/subset_SRR29286022.fastq .
 ```
 
-
 * Pacbio subset data from Genome_Assembly_Data folder
 
 ```
-singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py \
-                                          sampleqc \ 
-                                          -x pb-sequel \
-                                          -o longqc_output \
-                                          subset_SRR29286022.fastq
+cd LongQC
 ```
-From chatgpt that works for me (either interactive mode or batch job) no other option
+```
+singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py sampleqc -x pb-sequel -o longqc_output subset_SRR29286022.fastq
+```
+
+From ChatGPT, I have copied the following commands that work for me for the PacBio subset. You can use either interactive mode or batch job to complete the PacBio task.
+
 ```
 singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py \
 sampleqc \
@@ -32,13 +33,24 @@ sampleqc \
 subset_SRR29286022.fastq
 ```
 
-* Jellyfish datasets from Jellyfish folder
+Export the `web_summary.html` file onto your local computer and navigate the report.
 
+```
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/LongQC/longqc_output/web_summary.html / .
+```
+
+* Jellyfish datasets from the Jellyfish folder 
+```
+cd jellyfish
+nano jelly_fish.sh
+```
 ```
 ml Jellyfish/2.3.1-GCC-13.3.0
 jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads.jf
 jellyfish histo reads.jf > reads.histo
 ```
+Batch script for jellyfish
+
 ```
 #!/bin/bash
 #SBATCH --job-name=Jelly_fish
@@ -61,12 +73,13 @@ Run longqc on subset Pacbio dataset
 
 Run Jellyfish on the subset illumina dataset
 
-Export the .histo file onto your local computer.
+Export the `.histo` file onto your local computer.
 
 ```
 cd /Desktop/PBGG8900
 ```
 
 ```
-scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_2_fastqc.html / .
+scp sp66927@txfer.gacrc.uga.edu://scratch/sp66927/lab/Jellyfish/reads.histo / . 
 ```
+Open in 
