@@ -10,3 +10,21 @@ cd ./workDir
 ```
 scp -r ./Illumina_Seq_Data_Tea sp66927@xfer.gacrc.uga.edu:/home/sp66927/workDir/tea
 ```
+```
+#!/bin/bash
+#SBATCH --job-name=tea_fastQC         # Job name
+#SBATCH --partition=batch             # Partition (queue) name
+#SBATCH --ntasks=1                    # Run on a single CPU
+#SBATCH --mem=1gb                     # Job memory request
+#SBATCH --time=02:00:00               # Time limit hrs:min:sec
+#SBATCH --output=tea_fastQC.%j.out    # Standard output log
+#SBATCH --error=tea_fastQC.%j.err     # Standard error log
+
+#SBATCH --mail-type=END,FAIL          # Mail events (NONE, BEGIN, END, FAIL, AL>
+#SBATCH --mail-user=sp66927@uga.edu  # Where to send mail (change username@uga.>
+
+cd /home/sp66927/workDir/tea/Illumina_Seq_Data_Tea
+module load FastQC/0.12.1-Java-11
+fastqc –o results LavUGATea_S25_L002_R1_001.fastq
+fastqc –o results LavUGATea_S25_L002_R2_001.fastq
+```
