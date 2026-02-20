@@ -34,7 +34,8 @@ fastqc –o results LavUGATea_S25_L002_R2_001.fastq
 ml MultiQC/1.28-foss-2024a
 multiqc .
 ```
-From Sapelo cluster `/home/sp66927/workDir/tea/Illumina_Seq_Data_Tea` to the local computer `/Users/ugawoody/Desktop/PBGG8900`
+## From Sapelo cluster `/home/sp66927/workDir/tea/Illumina_Seq_Data_Tea` to the local computer `/Users/ugawoody/Desktop/PBGG8900`
+
 ```
 scp sp66927@xfer.gacrc.uga.edu:/home/sp66927/workDir/tea/Illumina_Seq_Data_Tea/LavUGATea_S25_L002_R2_001_fastqc.html / .
 ```
