@@ -52,6 +52,12 @@ scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/LongQC/longqc_output/web_su
 cd jellyfish
 nano jelly_fish.sh
 ```
+## ## Copy the subset datasets from the instructor's folder.
+
+```
+cp /work/pbgg8900/instructor_data/Jellyfish/subset_SRR29286067_1.fastq .
+cp /work/pbgg8900/instructor_data/Jellyfish/subset_SRR29286067_2.fastq .
+```
 ### Codes to be in batch script
 ```
 ml Jellyfish/2.3.1-GCC-13.3.0
