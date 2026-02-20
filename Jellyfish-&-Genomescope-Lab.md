@@ -45,7 +45,7 @@ subset_SRR29286022.fastq
 scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/LongQC/longqc_output/web_summary.html / .
 ```
 
-## Run Jellyfish on the subset illumina dataset
+## Run Jellyfish on the subset Illumina dataset
 
 ### Jellyfish datasets from the Jellyfish folder 
 ```
@@ -83,14 +83,68 @@ jellyfish histo reads.jf > reads.histo
 cd /Desktop/PBGG8900
 ```
 ```
-scp sp66927@txfer.gacrc.uga.edu://scratch/sp66927/lab/Jellyfish/reads.histo / . 
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/Jellyfish/reads.histo / . 
 ```
 ### Navigate to [Genomescope](http://genomescope.org/)
 
 # Homework
+
 ## Run Genomescope on Illumina data of Cherokee Rose
 ```
 Path to dataset
 /work/pbgg8900/instructor_data/Genome_Assembly_Data/Illumina_Data
+```
+```
+/scratch/sp66927/lab
+mkdir cherokee
+/scratch/sp66927/lab/cherokee
+nano copy_data.sh
+sbatch copy_data.sh
+```
+## Batch script for copy
+
+```
+#!/bin/bash
+#SBATCH --job-name=cherokee_cp
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=10gb
+#SBATCH --time=08:00:00
+#SBATCH --output=cherokee_cp.%j.out
+#SBATCH --error=cherokee_cp.%j.err
+
+cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Illumina_Data/* /scratch/sp66927/lab/cherokee/
+
+echo "Copy completed successfully."
+```
+## Run Jellyfish on the subset Illumina dataset
+
+```
+#!/bin/bash
+#SBATCH --job-name=Jelly_fish
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=10gb
+#SBATCH --time=08:00:00
+#SBATCH --output=Jelly_fish.%j.out
+#SBATCH --error=Jelly_fish.%j.err
+
+cd /scratch/sp66927/lab/cherokee
+ml Jellyfish/2.3.1-GCC-13.3.0
+jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads.jf
+jellyfish histo reads.jf > cherokee.histo
+```
+### Export the `cherokee.histo` file onto your local computer `/Desktop/PBGG8900`.
+
+```
+cd /Desktop/PBGG8900
+```
+
+```
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/cherokee/cherokee.histo / . 
 ```
 
