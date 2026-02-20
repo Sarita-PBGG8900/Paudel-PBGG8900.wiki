@@ -39,6 +39,23 @@ ml Jellyfish/2.3.1-GCC-13.3.0
 jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads.jf
 jellyfish histo reads.jf > reads.histo
 ```
+```
+#!/bin/bash
+#SBATCH --job-name=Jelly_fish
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=10gb
+#SBATCH --time=08:00:00
+#SBATCH --output=Jelly_fish.%j.out
+#SBATCH --error=Jelly_fish.%j.err
+
+cd /scratch/sp66927/lab/Jellyfish
+ml Jellyfish/2.3.1-GCC-13.3.0
+jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads.jf
+jellyfish histo reads.jf > reads.histo
+```
 
 Run longqc on subset Pacbio dataset
 
