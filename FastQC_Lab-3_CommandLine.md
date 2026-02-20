@@ -20,6 +20,23 @@ interact
 module load FastQC/0.12.1-Java-11
 fastqc –o results SRR7774156_1.fastq
 ```
+```
+#!/bin/bash
+#SBATCH --job-name=fastQC
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=10gb
+#SBATCH --time=08:00:00
+#SBATCH --output=fastQC.%j.out
+#SBATCH --error=fastQC.%j.err
+
+cd /scratch/sp66927/lab/SRR7774156
+module load FastQC/0.12.1-Java-11
+fastqc –o results SRR7774156_2.fastq
+```
+
 ### Forward and reverse pair for running `SRR7774156_1.fastq` and `SRR7774156_2.fastq` files name.
 
 Output in html format.  `SRR7774156_1_fastqc.html` 
