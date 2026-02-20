@@ -106,7 +106,9 @@ mkdir cherokee
 /scratch/sp66927/lab/cherokee
 nano copy_data.sh
 sbatch copy_data.sh
+sq --me
 ```
+
 ## Batch script for copy
 
 ```
@@ -125,24 +127,42 @@ cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Illumina_Data/* /scratch/
 
 echo "Copy completed successfully."
 ```
+To check the copy 
+
+```
+ls -l
+```
+## Two fastq files copied in `cherokee` directory
+
+```
+SRR29286067.sra
+SRR29286067_1.fastq
+SRR29286067_2.fastq
+```
+
 ## Run Jellyfish on the subset Illumina dataset
+```
+nano cherokee_illumina.sh
+sbatch nano cherokee_illumina.sh
+sq --me
+```
 
 ```
 #!/bin/bash
-#SBATCH --job-name=Jelly_fish
+#SBATCH --job-name=cherokee_illumina
 #SBATCH --partition=batch
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=sp66927@uga.edu
 #SBATCH --ntasks=1
 #SBATCH --mem=10gb
 #SBATCH --time=08:00:00
-#SBATCH --output=Jelly_fish.%j.out
-#SBATCH --error=Jelly_fish.%j.err
+#SBATCH --output=cherokee_illumina.%j.out
+#SBATCH --error=cherokee_illumina.%j.err
 
 cd /scratch/sp66927/lab/cherokee
 ml Jellyfish/2.3.1-GCC-13.3.0
 jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads.jf
-jellyfish histo reads.jf > cherokee.histo
+jellyfish histo reads.jf > cherokee_illumina.histo
 ```
 ### Export the `cherokee.histo` file onto your local computer `/Desktop/PBGG8900`.
 
@@ -151,6 +171,6 @@ cd /Desktop/PBGG8900
 ```
 
 ```
-scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/cherokee/cherokee.histo / . 
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/cherokee/herokee_illumina.histo / . 
 ```
-
+### Navigate to [Genomescope](http://genomescope.org/)
