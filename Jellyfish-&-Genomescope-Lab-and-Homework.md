@@ -174,3 +174,4 @@ cd /Desktop/PBGG8900
 scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/cherokee/cherokee_illumina.histo / . 
 ```
 ### Navigate to [Genomescope](http://genomescope.org/)
+(http://genomescope.org/analysis.php?code=fCO7hHuuVQRpBdc2a9uY)
