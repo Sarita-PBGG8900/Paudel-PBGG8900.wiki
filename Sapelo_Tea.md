@@ -12,6 +12,20 @@ cd ./workDir
 ```
 scp -r ./Illumina_Seq_Data_Tea sp66927@xfer.gacrc.uga.edu:/home/sp66927/workDir/tea
 ```
+
+```
+md5sum LavUGATea_S25_L002_R1_001.fastq.gz
+```
+
+```
+md5sum LavUGATea_S25_L002_R2_001.fastq.gz
+```
+```
+gunzip LavUGATea_S25_L002_R1_001.fastq.gz
+```
+```
+gunzip LavUGATea_S25_L002_R2_001.fastq.gz
+```
 ```
 #!/bin/bash
 #SBATCH --job-name=tea_fastQC         # Job name
@@ -30,6 +44,7 @@ module load FastQC/0.12.1-Java-11
 fastqc –o results LavUGATea_S25_L002_R1_001.fastq
 fastqc –o results LavUGATea_S25_L002_R2_001.fastq
 ```
+
 ```
 ml MultiQC/1.28-foss-2024a
 multiqc .
