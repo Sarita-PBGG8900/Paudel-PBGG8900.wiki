@@ -74,3 +74,8 @@ zcat LavUGATea_S25_L002_R1_001.fastq.gz | head -n 8
 ```
 zcat LavUGATea_S25_L002_R1_001.fastq.gz | awk 'NR%4==2{print substr($0,1,8)}' | sort | uniq -c | sort -nr | head
 ```
+```
+module spider sabre
+ml Sabre/2013-09-28-GCC-13.3.0
+sabre -h
+```
