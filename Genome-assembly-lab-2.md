@@ -25,7 +25,7 @@ ln -s /scratch/sp66927/lab/rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset
 ```
 
 ```
-!/bin/bash
+#!/bin/bash
 #SBATCH --job-name=hifiasm         # Job name
 #SBATCH --partition=batch             # Partition (queue) name
 #SBATCH --ntasks=1                    # Run on a single CPU
@@ -40,4 +40,17 @@ ln -s /scratch/sp66927/lab/rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset
  
 ml hifiasm/0.25.0
 hifiasm -o Hifiasm_output --hg-size 50m subset_SRR29286022.fastq
+```
+Convert .gfa files to fasta only copying ...here we used only primary contig not hap1 and hap2.,, 
+
+With Hi-C Data
+```
+ln -s /scratch/sp66927/lab/rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR29288224_*.fastq .
+```
+```
+/scratch/sp66927/lab/rose_genome_assembly/Analysis/02_Hifiasm_with_Hic
+```
+
+```
+/scratch/sp66927/lab/rose_genome_assembly/Analysis/02_Hifiasm_with_Hic
 ```
