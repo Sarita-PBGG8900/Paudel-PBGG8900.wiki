@@ -23,3 +23,21 @@ cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Pacbio_Data/subset_SRR292
 ```
 ln -s /scratch/sp66927/lab/rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq .
 ```
+
+```
+!/bin/bash
+#SBATCH --job-name=hifiasm         # Job name
+#SBATCH --partition=batch             # Partition (queue) name
+#SBATCH --ntasks=1                    # Run on a single CPU
+#SBATCH --mem=40gb                     # Job memory request
+#SBATCH --time=02:00:00               # Time limit hrs:min:sec
+#SBATCH --output=hifiasm.%j.out    # Standard output log
+#SBATCH --error=hifiasm.%j.err     # Standard error log
+
+#SBATCH --mail-type=END,FAIL          # Mail events (NONE, BEGIN, END, FAIL, AL>
+#SBATCH --mail-user=sp66927@uga.edu  # Where to send mail (change username@uga.>
+
+ 
+ml hifiasm/0.25.0
+hifiasm -o Hifiasm_output --hg-size 50m subset_SRR29286022.fastq
+```
