@@ -47,3 +47,12 @@ scp sp66927@xfer.gacrc.uga.edu:/home/sp66927/workDir/tea/Illumina_Seq_Data_Tea/L
 ```
 scp sp66927@xfer.gacrc.uga.edu:/home/sp66927/workDir/tea/Illumina_Seq_Data_Tea/multiqc_report_1.html / .
 ```
+Check the inline or index (if the first 6-12 bases of many reads look like the same pattern (e.g., many reads start with the same 8bp)
+
+```
+zcat LavUGATea_S25_L002_R1_001.fastq.gz | head -n 8
+```
+
+```
+zcat LavUGATea_S25_L002_R1_001.fastq.gz | awk 'NR%4==2{print substr($0,1,8)}' | sort | uniq -c | sort -nr | head
+```
