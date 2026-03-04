@@ -12,6 +12,9 @@ cd ./workDir
 ```
 scp -r ./Illumina_Seq_Data_Tea sp66927@xfer.gacrc.uga.edu:/home/sp66927/workDir/tea
 ```
+```
+scp -r ./LavUGATea_S25_L002_R2_001.fastq.gz sp66927@xfer.gacrc.uga.edu:/home/sp66927/workDir/tea/Illumina_Seq_Data_Tea
+```
 
 ```
 md5sum LavUGATea_S25_L002_R1_001.fastq.gz
