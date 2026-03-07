@@ -79,3 +79,10 @@ module spider sabre
 ml Sabre/2013-09-28-GCC-13.3.0
 sabre -h
 ```
+```
+LavUGATea_S25_L002_R1_001.fastq.gz | head -20
+zgrep -m 5 '^AACCTA' LavUGATea_S25_L002_R1_001.fastq.gz
+zgrep -m 5 '^GATCAT' LavUGATea_S25_L002_R1_001.fastq.gz
+Raw_Data$ zgrep -m 5 '^CCAGGCAACA' LavUGATea_S25_L002_R1_001.fastq.gz
+```
+
