@@ -105,6 +105,9 @@ Hifiasm_output.hic.hap1.p_ctg.fasta
 Hifiasm_output.hic.hap2.p_ctg.fasta
 ````
 ```
+/scratch/sp66927/lab/rose_genome_assembly/Results/02_Hifiasm_Results
+```
+```
 Hifiasm_output.hic.p_ctg.stats.txt
 Hifiasm_output.hic.hap1.p_ctg.stats.txt
 Hifiasm_output.hic.hap2.p_ctg.stats.txt
