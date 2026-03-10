@@ -113,6 +113,7 @@ Hifiasm_output.hic.hap1.p_ctg.stats.txt
 Hifiasm_output.hic.hap2.p_ctg.stats.txt
 ```
 
+```
 A       C       G       T       N       IUPAC   Other   GC      GC_stdev
 0.2966  0.2013  0.2021  0.2999  0.0000  0.0000  0.0000  0.4034  0.0374
 
@@ -140,3 +141,4 @@ Length          Scaffolds       Contigs         Length          Length          
 100 Kbp                      2               2         432,666         432,666   100.00%
 250 Kbp                      1               1         299,379         299,379   100.00%
 
+```
