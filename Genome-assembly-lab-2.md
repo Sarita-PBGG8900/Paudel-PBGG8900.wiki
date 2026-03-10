@@ -202,3 +202,32 @@ Length          Scaffolds       Contigs         Length          Length          
 100 Kbp                      2               2         432,666         432,666   100.00%
 250 Kbp                      1               1         299,379         299,379   100.00%
 ```
+
+```
+cp /scratch/sp66927/lab/rose_genome_assembly/Analysis/04_juicer_phased/primary/references/Hifiasm_output.hic.hap1.p_ctg.fasta .
+cp /scratch/sp66927/lab/rose_genome_assembly/Analysis/04_juicer_phased/primary/references/Hifiasm_output.hic.hap2.p_ctg.fasta .
+
+cd primary
+cd references
+/scratch/sp66927/lab/rose_genome_assembly/Analysis/04_juicer_phased/primary/references
+
+ml BWA/0.7.18-GCCcore-13.3.0
+bwa index Hifiasm_output.hic.hap1.p_ctg.fasta 
+bwa index Hifiasm_output.hic.hap2.p_ctg.fasta 
+
+
+cd restriction_sites
+/scratch/sp66927/lab/rose_genome_assembly/Analysis/04_juicer_phased/primary/references
+
+ml Python/3.12.3-GCCcore-13.3.0
+
+# for hap1
+
+python /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/misc/generate_site_positions.py DpnII Hifiasm_output.hic.hap1.p_ctg ../references/Hifiasm_output.hic.hap1.p_ctg.fasta
+awk 'BEGIN{OFS="\t"}{print $1, $NF}' Hifiasm_output.hic.hap1.p_ctg_DpnII.txt > Hifiasm_output.hic.hap1.p_ctg_DpnII.chrom.sizes
+
+# for hap2
+python /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/misc/generate_site_positions.py DpnII Hifiasm_output.hic.hap2.p_ctg ../references/Hifiasm_output.hic.hap2.p_ctg.fasta
+awk 'BEGIN{OFS="\t"}{print $1, $NF}' Hifiasm_output.hic.hap2.p_ctg_DpnII.txt > Hifiasm_output.hic.hap2.p_ctg_DpnII.chrom.sizes
+```
+
