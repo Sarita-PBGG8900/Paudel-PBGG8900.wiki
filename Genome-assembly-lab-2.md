@@ -112,7 +112,7 @@ Hifiasm_output.hic.p_ctg.stats.txt
 Hifiasm_output.hic.hap1.p_ctg.stats.txt
 Hifiasm_output.hic.hap2.p_ctg.stats.txt
 ```
-
+## `Hifiasm_output.hic.p_ctg.stats.txt`
 ```
 A       C       G       T       N       IUPAC   Other   GC      GC_stdev
 0.2966  0.2013  0.2021  0.2999  0.0000  0.0000  0.0000  0.4034  0.0374
@@ -141,4 +141,64 @@ Length          Scaffolds       Contigs         Length          Length          
 100 Kbp                      2               2         432,666         432,666   100.00%
 250 Kbp                      1               1         299,379         299,379   100.00%
 
+```
+## `Hifiasm_output.hic.hap1.p_ctg.stats.txt`
+
+```
+A       C       G       T       N       IUPAC   Other   GC      GC_stdev
+0.2995  0.2005  0.1985  0.3014  0.0000  0.0000  0.0000  0.3990  0.0314
+
+Main genome scaffold total:             29
+Main genome contig total:               29
+Main genome scaffold sequence total:    1.649 Mb
+Main genome contig sequence total:      1.649 Mb        0.000% gap
+Main genome scaffold N/L50:             9/56.192 Kbp
+Main genome contig N/L50:               9/56.192 Kbp
+Main genome scaffold N/L90:             24/35.992 Kbp
+Main genome contig N/L90:               24/35.992 Kbp
+Max scaffold length:                    299.379 Kbp
+Max contig length:                      299.379 Kbp
+Number of scaffolds > 50 KB:            9
+% main genome in scaffolds > 50 KB:     51.83%
+
+
+Minimum         Number          Number          Total           Total           Scaffold
+Scaffold        of              of              Scaffold        Contig          Contig  
+Length          Scaffolds       Contigs         Length          Length          Coverage
+--------        --------------  --------------  --------------  --------------  --------
+    All                     29              29       1,649,276       1,649,276   100.00%
+ 25 Kbp                     29              29       1,649,276       1,649,276   100.00%
+ 50 Kbp                      9               9         854,859         854,859   100.00%
+100 Kbp                      2               2         432,666         432,666   100.00%
+250 Kbp                      1               1         299,379         299,379   100.00%
+
+```
+## `Hifiasm_output.hic.hap2.p_ctg.fasta`
+```
+A       C       G       T       N       IUPAC   Other   GC      GC_stdev
+0.2898  0.2100  0.2113  0.2888  0.0000  0.0000  0.0000  0.4214  0.0526
+
+Main genome scaffold total:             10
+Main genome contig total:               10
+Main genome scaffold sequence total:    0.754 Mb
+Main genome contig sequence total:      0.754 Mb        0.000% gap
+Main genome scaffold N/L50:             2/133.287 Kbp
+Main genome contig N/L50:               2/133.287 Kbp
+Main genome scaffold N/L90:             8/35.916 Kbp
+Main genome contig N/L90:               8/35.916 Kbp
+Max scaffold length:                    299.379 Kbp
+Max contig length:                      299.379 Kbp
+Number of scaffolds > 50 KB:            4
+% main genome in scaffolds > 50 KB:     71.73%
+
+
+Minimum         Number          Number          Total           Total           Scaffold
+Scaffold        of              of              Scaffold        Contig          Contig  
+Length          Scaffolds       Contigs         Length          Length          Coverage
+--------        --------------  --------------  --------------  --------------  --------
+    All                     10              10         754,262         754,262   100.00%
+ 25 Kbp                     10              10         754,262         754,262   100.00%
+ 50 Kbp                      4               4         541,038         541,038   100.00%
+100 Kbp                      2               2         432,666         432,666   100.00%
+250 Kbp                      1               1         299,379         299,379   100.00%
 ```
