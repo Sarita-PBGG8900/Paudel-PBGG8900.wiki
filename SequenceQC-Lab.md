@@ -54,5 +54,7 @@ SRX24803145
 ml SRA-Toolkit/3.2.0-gompi-2024a 
 prefetch --option-file rose.txt 
 ```
+### `prefetch` uses the prefetch tool from the NCBI SRA Toolkit to download sequencing data from the Sequence Read Archive (SRA).
+### --option-file tells prefetch to read accessions from a fil
 
 # 4. Run QC analysis on the files to generate the report.
