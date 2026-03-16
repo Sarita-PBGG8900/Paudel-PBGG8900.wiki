@@ -202,6 +202,15 @@ Length          Scaffolds       Contigs         Length          Length          
 100 Kbp                      2               2         432,666         432,666   100.00%
 250 Kbp                      1               1         299,379         299,379   100.00%
 ```
+## Copy `inter.hic`  and `collisions_nodups.txt` to local computer from teaching cluster to view in the `Juicer`
+
+```
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/rose_genome_assembly/Analysis/03_Jucier/aligned/inter.hic .
+```
+```
+scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/rose_genome_assembly/Analysis/03_Jucier/aligned/collisions_nodups.txt .
+```
+
 
 ```
 cp /scratch/sp66927/lab/rose_genome_assembly/Analysis/04_juicer_phased/primary/references/Hifiasm_output.hic.hap1.p_ctg.fasta .
