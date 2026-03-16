@@ -66,8 +66,6 @@ ln -s /scratch/sp66927/lab/rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR292
 ```
 ```
 ln -s /scratch/sp66927/lab/rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq .
-
-
 ```
 
 
@@ -202,6 +200,8 @@ Length          Scaffolds       Contigs         Length          Length          
 100 Kbp                      2               2         432,666         432,666   100.00%
 250 Kbp                      1               1         299,379         299,379   100.00%
 ```
+## From the class-work (Working with Juicer) 
+
 ## Copy `inter.hic`  and `collisions_nodups.txt` to local computer from teaching cluster to view in the `Juicer`
 
 ```
