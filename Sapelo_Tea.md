@@ -100,5 +100,5 @@ Raw_Data$ zgrep -m 5 '^CCAGGCAACA' LavUGATea_S25_L002_R1_001.fastq.gz
 
 ml sabre/2013-09-28-GCC-13.3.0
 sabre pe -f LavUGATea_S25_L002_R1_001.fastq.gz -r LavUGATea_S25_L002_R2_001.fastq.gz -b GBS_new_barcodes.NsiI-MspI-289-384.txt \
--u unknown_barcode1.fastq.gz -w unknown_barcode1.fastq.gz
+-u unknown_barcode1.fastq.gz -w unknown_barcode2.fastq.gz
 ```
