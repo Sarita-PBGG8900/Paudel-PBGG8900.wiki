@@ -111,7 +111,7 @@ sabre pe -f LavUGATea_S25_L002_R1_001.fastq.gz -r LavUGATea_S25_L002_R2_001.fast
 ```
 /scratch/sp66927/raw_data
 ```
-## Here `-c' tells `sabre` to check/correct barcodes(strict matching), high accuracy demultiplexing. I did not add .gz here.
+## Here `-c' tells `sabre` to check/correct barcodes(strict matching), high accuracy demultiplexing. I did not add .gz here, `-c to remove barcode`.
 ```
 ml sabre/2013-09-28-GCC-13.3.0
 sabre pe -c -f LavUGATea_S25_L002_R1_001.fastq.gz -r LavUGATea_S25_L002_R2_001.fastq.gz -b GBS_new_barcodes.NsiI-MspI-289-384.txt \
@@ -124,6 +124,11 @@ ml sabre/2013-09-28-GCC-13.3.0
 sabre pe -m 2 -f LavUGATea_S25_L002_R1_001.fastq.gz -r LavUGATea_S25_L002_R2_001.fastq.gz -b GBS_new_barcodes.NsiI-MspI-289-384.txt \
 -u unknown_barcode1.fastq -w unknown_barcode2.fastq
 ```
+#### sabre pe takes two paired-end files and a barcode data file as input and outputs the reads demultiplexed into separate paired-end files using the file names from the data file. The barcodes will be stripped from the reads and the quality values of the barcode bases will also be removed. Any reads with unknown barcodes get put into the "unknown" files specified on the command line. It also has an option (-c) to remove barcodes from both files.
+Using this option means that if sabre finds a barcode in the first file, it assumes the paired read in the other file has the same barcode and will strip it (along with the quality values).
+The -m option allows for mismatches in the barcodes.
+
+
 ### Count reads in unknown file 
 
 ```
