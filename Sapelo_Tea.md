@@ -86,6 +86,12 @@ zgrep -m 5 '^GATCAT' LavUGATea_S25_L002_R1_001.fastq.gz
 Raw_Data$ zgrep -m 5 '^CCAGGCAACA' LavUGATea_S25_L002_R1_001.fastq.gz
 ```
 ```
+barcode1 barcode1_output_file1.fastq barcode1_output_file2.fastq
+barcode2 barcode2_output_file1.fastq barcode2_output_file2.fastq
+etc...
+```
+
+```
 #!/bin/bash
 #SBATCH --job-name=demultiplex         # Job name
 #SBATCH --partition=batch             # Partition (queue) name
