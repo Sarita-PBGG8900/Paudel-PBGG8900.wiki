@@ -127,15 +127,23 @@ wc -l unknown_barcode2.fastq
 ```
 echo "$(wc -l < unknown_barcode1.fastq) / 4" | bc
 ```
-## calculate % of unknown reads 
+## calculate % of unknown reads, 64% in unknown reads in `unknown_barcode1.fastq.gz`
 
 ```
-unknown=$(($(wc -l < unknown_barcode1.fastq)/4))
+unknown=$(($(wc -l < unknown_barcode1.fastq.gz)/4))
 total=$(($(wc -l < LavUGATea_S25_L002_R1_001.fastq.gz)/4))
 
 echo "scale=2; ($unknown/$total)*100" | bc
 ```
-## if .gz
+#### 84 % in `unknown_barcode2.fastq.gz`
+```
+unknown=$(($(wc -l < unknown_barcode2.fastq.gz)/4))
+total=$(($(wc -l < LavUGATea_S25_L002_R2_001.fastq.gz)/4))
+
+echo "scale=2; ($unknown/$total)*100" | bc 
+```
+
+## if .gz (I did not do that)
 ```
 echo "scale=2; $(unknown_barcode1.fastq | wc -l)/$(zcat LavUGATea_S25_L002_R1_001.fastq.gz | wc -l)*100" | bc
 ```
