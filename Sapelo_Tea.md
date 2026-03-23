@@ -105,3 +105,42 @@ sabre pe -f LavUGATea_S25_L002_R1_001.fastq.gz -r LavUGATea_S25_L002_R2_001.fast
 ```
 /scratch/sp66927/raw_data
 ```
+## Here `-c' tells `sabre` to check/correct barcodes(strict matching), high accuracy demultiplexing. I did not add .gz here.
+```
+ml sabre/2013-09-28-GCC-13.3.0
+sabre pe -c -f LavUGATea_S25_L002_R1_001.fastq.gz -r LavUGATea_S25_L002_R2_001.fastq.gz -b GBS_new_barcodes.NsiI-MspI-289-384.txt \
+-u unknown_barcode1.fastq -w unknown_barcode2.fastq
+```
+## Below codes allow maximum mismatches in barcode matching, allowing up to 2 mismatches
+
+```
+ml sabre/2013-09-28-GCC-13.3.0
+sabre pe -m 2 -f LavUGATea_S25_L002_R1_001.fastq.gz -r LavUGATea_S25_L002_R2_001.fastq.gz -b GBS_new_barcodes.NsiI-MspI-289-384.txt \
+-u unknown_barcode1.fastq -w unknown_barcode2.fastq
+```
+### Count reads in unknown file 
+
+```
+wc -l unknown_barcode1.fastq
+wc -l unknown_barcode2.fastq
+```
+```
+echo "$(wc -l < unknown_barcode1.fastq) / 4" | bc
+```
+## calculate % of unknown reads 
+
+```
+unknown=$(($(wc -l < unknown_barcode1.fastq)/4))
+total=$(($(wc -l < LavUGATea_S25_L002_R1_001.fastq.gz)/4))
+
+echo "scale=2; ($unknown/$total)*100" | bc
+```
+## if .gz
+```
+echo "scale=2; $(unknown_barcode1.fastq | wc -l)/$(zcat LavUGATea_S25_L002_R1_001.fastq.gz | wc -l)*100" | bc
+```
+
+
+
+
+
