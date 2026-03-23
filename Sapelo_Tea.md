@@ -158,6 +158,10 @@ echo "scale=2; ($unknown/$total)*100" | bc
 ```
 echo "scale=2; $(unknown_barcode1.fastq | wc -l)/$(zcat LavUGATea_S25_L002_R1_001.fastq.gz | wc -l)*100" | bc
 ```
+## For paired-end reads
+```
+cutadapt -a AGATCGGAAGAG -A AGATCGGAAGAG -o output_R1.fastq -p output_R2.fastq input_R1.fastq input_R2.fastq
+```
 
 
 
