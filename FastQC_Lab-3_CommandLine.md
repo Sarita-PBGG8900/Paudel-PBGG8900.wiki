@@ -27,6 +27,25 @@ fastqc –o results SRR7774156_1.fastq
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=sp66927@uga.edu
 #SBATCH --ntasks=1
+#SBATCH --mem=24gb
+#SBATCH --time=08:00:00
+#SBATCH --output=fastQC.%j.out
+#SBATCH --error=fastQC.%j.err
+
+module load FastQC/0.12.1-Java-11
+fastqc –o results SRR7774218_1.fastq
+fastqc –o results SRR7774218_2.fastq
+```
+
+
+
+```
+#!/bin/bash
+#SBATCH --job-name=fastQC
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
 #SBATCH --mem=10gb
 #SBATCH --time=08:00:00
 #SBATCH --output=fastQC.%j.out
