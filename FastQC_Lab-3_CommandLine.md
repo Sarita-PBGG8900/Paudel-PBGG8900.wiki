@@ -38,9 +38,21 @@ module load FastQC/0.12.1-Java-11
 fastqc –o results_1 SRR7774218_1.fastq
 fastqc –o results_2 SRR7774218_2.fastq
 ```
+
 ```
-module spider cutadapt
-cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20,20 -m 30 -o trimmed_R1.fastq -p trimmed_R2.fastq SRR7774218_1.fastq SRR7774218_2.fastq
+#!/bin/bash
+#SBATCH --job-name=trim1
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=24gb
+#SBATCH --time=08:00:00
+#SBATCH --output=trim1.%j.out
+#SBATCH --error=trim1.%j.err
+
+ml cutadapt/4.9-GCCcore-13.3.0
+cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20,20 -m 16 -o trimmed_R1.fastq -p trimmed_R2.fastq SRR7774218_1.fastq SRR7774218_2.fastq
 ```
 
 
