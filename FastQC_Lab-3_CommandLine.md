@@ -38,7 +38,9 @@ module load FastQC/0.12.1-Java-11
 fastqc –o results_1 SRR7774218_1.fastq
 fastqc –o results_2 SRR7774218_2.fastq
 ```
-
+```
+cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20,20 -m 30 -o trimmed_R1.fastq -p trimmed_R2.fastq SRR7774218_1.fastq SRR7774218_2.fastq
+```
 
 
 ```
