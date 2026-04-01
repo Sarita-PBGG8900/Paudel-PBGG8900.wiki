@@ -54,7 +54,10 @@ fastqc –o results_2 SRR7774218_2.fastq
 ml cutadapt/4.9-GCCcore-13.3.0
 cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20,20 -m 16 -o trimmed_R1.fastq -p trimmed_R2.fastq SRR7774218_1.fastq SRR7774218_2.fastq
 ```
-
+```
+cp trimmed_R1.fastq /work/pbgg8900/sp66927
+cp trimmed_R2.fastq /work/pbgg8900/sp66927
+```
 
 ```
 #!/bin/bash
