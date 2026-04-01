@@ -20,6 +20,8 @@ interact
 module load FastQC/0.12.1-Java-11
 fastqc –o results SRR7774156_1.fastq
 ```
+
+
 ```
 #!/bin/bash
 #SBATCH --job-name=fastQC
@@ -33,8 +35,8 @@ fastqc –o results SRR7774156_1.fastq
 #SBATCH --error=fastQC.%j.err
 
 module load FastQC/0.12.1-Java-11
-fastqc –o results SRR7774218_1.fastq
-fastqc –o results SRR7774218_2.fastq
+fastqc –o results_1 SRR7774218_1.fastq
+fastqc –o results_2 SRR7774218_2.fastq
 ```
 
 
