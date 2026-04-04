@@ -106,6 +106,27 @@ done
 ```
 
 ```
+#!/bin/bash
+#SBATCH --job-name=fastQC
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=/scratch/sp66927/raw_data/4_Fastqc_trimmed.%j.out
+#SBATCH --error=/scratch/sp66927/raw_data/4_Fastqc_trimmed.%j.err
+
+cd /scratch/sp66927/raw_data/1_Cutadapt
+module load FastQC/0.12.1-Java-11
+fastqc -t 8 -o /scratch/sp66927/raw_data/2_Fastqc_trimmed *.fastq
+
+```
+
+
+
+```
 cp trimmed_R1.fastq /work/pbgg8900/sp66927
 cp trimmed_R2.fastq /work/pbgg8900/sp66927
 ```
