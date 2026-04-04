@@ -54,6 +54,57 @@ fastqc –o results_2 SRR7774218_2.fastq
 ml cutadapt/4.9-GCCcore-13.3.0
 cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20,20 -m 16 -o trimmed_R1.fastq -p trimmed_R2.fastq SRR7774218_1.fastq SRR7774218_2.fastq
 ```
+
+## My data 
+```
+#!/bin/bash
+#SBATCH --job-name=trim1
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=/scratch/sp66927/raw_data/3_Cutadapt.%j.out
+#SBATCH --error=/scratch/sp66927/raw_data/3_Cutadapt.%j.err
+
+cd /scratch/sp66927/raw_data/1_Demultiplex
+ml cutadapt/4.9-GCCcore-13.3.0
+cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20,20 -m 28 -o /scratch/sp66927/raw_data/3_Cutadapt/*_file1.fastq -p /scratch/sp66927/raw_data/3_Cutadapt/*_file2.fastq *_file1.fastq *_file2.fastq
+```
+From chatgpt
+```
+#!/bin/bash
+#SBATCH --job-name=trim1
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=/scratch/sp66927/raw_data/3_Cutadapt.%j.out
+#SBATCH --error=/scratch/sp66927/raw_data/3_Cutadapt.%j.err
+
+cd /scratch/sp66927/raw_data/1_Demultiplex
+ml cutadapt/4.9-GCCcore-13.3.0
+
+mkdir -p /scratch/sp66927/raw_data/3_Cutadapt
+
+for R1 in *_file1.fastq
+do
+    R2=${R1/_file1.fastq/_file2.fastq}
+
+    cutadapt \
+    -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA \
+    -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT \
+    -q 20,20 -m 28 \
+    -o /scratch/sp66927/raw_data/3_Cutadapt/${R1} \
+    -p /scratch/sp66927/raw_data/3_Cutadapt/${R2} \
+    $R1 $R2
+done
+```
+
 ```
 cp trimmed_R1.fastq /work/pbgg8900/sp66927
 cp trimmed_R2.fastq /work/pbgg8900/sp66927
