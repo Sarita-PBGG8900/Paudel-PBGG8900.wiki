@@ -104,6 +104,25 @@ do
     $R1 $R2
 done
 ```
+```
+#!/bin/bash
+#SBATCH --job-name=Trim_B04
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=Trim_B04.%j.out
+#SBATCH --error=Trim_B04.%j.err
+
+ml cutadapt/4.9-GCCcore-13.3.0
+cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20,20 -m 27 -o AACAGACATT_384D_B04_SochiN_trimmed_file1.fastq -p AACAGACATT_384D_B04_SochiN_trimmed_R2.fastq AACAGACATT_384D_B04_SochiN_file1.fastq AACAGACATT_384D_B04_SochiN_file2.fastq
+```
+
+
+
+
 ## FatsQC of trimmed fastq
 
 ```
