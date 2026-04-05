@@ -143,6 +143,11 @@ cd /scratch/sp66927/raw_data/3_Cutadapt
 module load FastQC/0.12.1-Java-11
 fastqc -t 8 -o /scratch/sp66927/raw_data/4_Fastqc_trimmed *.fastq
 ```
+
+
+
+
+
 ```
 ml MultiQC/1.28-foss-2024a
 multiqc .
@@ -185,4 +190,8 @@ scp sp66927@txfer.gacrc.uga.edu:/scratch/sp66927/lab/SRR7774156/SRR7774156_1_fas
 Move the `html` from the `/Users/ugawoody/Desktop` directory to PBGG8900.
 ```
 mv SRR7774156_1_fastqc.html  /Users/ugawoody/Desktop/PBGG8900
+```
+```
+AACAGACATT_384D_B04_SochiN_trimmed_file2.fastq
+AACAGACATT_384D_B04_SochiN_trimmed_file1.fastq
 ```
