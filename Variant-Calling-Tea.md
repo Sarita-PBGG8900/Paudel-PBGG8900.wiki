@@ -99,4 +99,8 @@ fastqc -t 8 -o /scratch/sp66927/raw_data/4_Fastqc_trimmed *.fastq
 module load FastQC/0.12.1-Java-11
 fastqc -t 8 -o results_trimmed  AACAGACATT_384D_B04_SochiN_trimmed_file1.fastq AACAGACATT_384D_B04_SochiN_trimmed_file2.fastq
 ```
-
+## Do multiqc in the folder where you have all your fastqc files in the console
+```
+ml MultiQC/1.28-foss-2024a
+multiqc .
+```
