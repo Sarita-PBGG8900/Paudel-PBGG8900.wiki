@@ -123,6 +123,10 @@ cd /scratch/sp66927/raw_data/1_Cutadapt
 module load FastQC/0.12.1-Java-11
 fastqc -t 8 -o /scratch/sp66927/raw_data/2_Fastqc_trimmed *.fastq
 ```
+```
+ml MultiQC/1.28-foss-2024a
+multiqc .
+```
 
 
 
