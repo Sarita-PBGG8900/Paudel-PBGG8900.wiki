@@ -116,12 +116,13 @@ done
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64gb
 #SBATCH --time=08:00:00
-#SBATCH --output=/scratch/sp66927/raw_data/4_Fastqc_trimmed.%j.out
-#SBATCH --error=/scratch/sp66927/raw_data/4_Fastqc_trimmed.%j.err
+#SBATCH --output=/scratch/sp66927/raw_data/4_Fastqc_trimmed/.%j.out
+#SBATCH --error=/scratch/sp66927/raw_data/4_Fastqc_trimmed/.%j.err
 
-cd /scratch/sp66927/raw_data/1_Cutadapt
+cd /scratch/sp66927/raw_data/3_Cutadapt
+
 module load FastQC/0.12.1-Java-11
-fastqc -t 8 -o /scratch/sp66927/raw_data/2_Fastqc_trimmed *.fastq
+fastqc -t 8 -o /scratch/sp66927/raw_data/4_Fastqc_trimmed *.fastq
 ```
 ```
 ml MultiQC/1.28-foss-2024a
