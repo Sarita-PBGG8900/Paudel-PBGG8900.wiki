@@ -72,7 +72,7 @@ cd /scratch/sp66927/raw_data/1_Demultiplex
 ml cutadapt/4.9-GCCcore-13.3.0
 cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 20,20 -m 28 -o /scratch/sp66927/raw_data/3_Cutadapt/*_file1.fastq -p /scratch/sp66927/raw_data/3_Cutadapt/*_file2.fastq *_file1.fastq *_file2.fastq
 ```
-From chatgpt
+From chatgpt I used for trimming
 ```
 #!/bin/bash
 #SBATCH --job-name=trim1
@@ -104,6 +104,7 @@ do
     $R1 $R2
 done
 ```
+## FatsQC of trimmed fastq
 
 ```
 #!/bin/bash
@@ -121,7 +122,6 @@ done
 cd /scratch/sp66927/raw_data/1_Cutadapt
 module load FastQC/0.12.1-Java-11
 fastqc -t 8 -o /scratch/sp66927/raw_data/2_Fastqc_trimmed *.fastq
-
 ```
 
 
