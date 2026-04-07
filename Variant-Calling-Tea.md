@@ -104,3 +104,7 @@ fastqc -t 8 -o results_trimmed  AACAGACATT_384D_B04_SochiN_trimmed_file1.fastq A
 ml MultiQC/1.28-foss-2024a
 multiqc .
 ```
+## Trimmomatic 
+```
+https://datacarpentry.github.io/wrangling-genomics/03-trimming.html
+```
