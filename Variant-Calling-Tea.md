@@ -108,3 +108,45 @@ multiqc .
 ```
 https://datacarpentry.github.io/wrangling-genomics/03-trimming.html
 ```
+## Trimmomatic `trimmomatic.sh` script run in cutadapt `R1`
+```
+#!/bin/bash
+#SBATCH --job-name=Trimmomatic
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=Trimmomatic.%j.out
+#SBATCH --error=Trimmomatic.%j.err
+
+ml Trimmomatic/0.39-Java-17
+trimmomatic PE AACAGACATT_384D_B04_SochiN_file1.fastq AACAGACATT_384D_B04_SochiN_file2.fastq \
+                AACAGACATT_384D_B04_SochiN_file1.trim.fastq AACAGACATT_384D_B04_SochiN_file1un.trim.fastq \
+                AACAGACATT_384D_B04_SochiN_file2.trim.fastq AACAGACATT_384D_B04_SochiN_file2un.trim.fastq \
+                SLIDINGWINDOW:4:20 MINLEN:30 ILLUMINACLIP:TruSeq3-PE.fa:2:30:10
+```
+Next
+```
+#!/bin/bash
+#SBATCH --job-name=Trimmomatic
+#SBATCH --partition=batch
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=sp66927@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=Trimmomatic.%j.out
+#SBATCH --error=Trimmomatic.%j.err
+
+ml Trimmomatic/0.39-Java-17
+trimmomatic PE AACAGACATT_384D_B04_SochiN_file1.fastq AACAGACATT_384D_B04_SochiN_file2.fastq \
+                AACAGACATT_384D_B04_SochiN_file1.trim.fastq                                    AACAGACATT_384D_B04_SochiN_file1un.trim.fastq \
+                AACAGACATT_384D_B04_SochiN_file2.trim.fastq AACAGACATT_384D_B04_SochiN_file2un.trim.fastq \
+                ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 \
+                SLIDINGWINDOW:4:20 \
+                MINLEN:30
+```
