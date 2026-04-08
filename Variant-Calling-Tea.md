@@ -180,3 +180,9 @@ java -jar $EBROOTPICARD/picard.jar \
                 RGPL=illumina \
                 RGPU=@SRR7774156.1
 ```
+
+```
+ml  BWA/0.7.18-GCCcore-13.3.0
+ml SAMtools/1.21-GCC-13.3.0
+bwa index Final_SRR7774156_sorted_read_groups.bam
+```
