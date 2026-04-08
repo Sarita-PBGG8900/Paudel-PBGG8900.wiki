@@ -156,3 +156,27 @@ trimmomatic PE AACAGACATT_384D_B04_SochiN_file1.fastq AACAGACATT_384D_B04_SochiN
 ```
 AACAGACATT_384D_B04_SochiN_file1un.trim.fastq 
 ```
+From class 
+
+```
+#!/bin/bash
+#SBATCH --job-name=read_group         # Job name
+#SBATCH --partition=batch             # Partition (queue) name
+#SBATCH --ntasks=1                    # Run on a single CPU
+#SBATCH --mem=64gb                     # Job memory request
+#SBATCH --time=02:00:00               # Time limit hrs:min:sec
+#SBATCH --output=read_group.%j.out    # Standard output log
+#SBATCH --error=read_group.%j.err     # Standard error log
+
+#SBATCH --mail-type=END,FAIL          # Mail events (NONE, BEGIN, END, FAIL, AL>
+#SBATCH --mail-user=sp66927@uga.edu  # Where to send mail (change username@uga.>
+ml picard/3.3.0-Java-17
+java -jar $EBROOTPICARD/picard.jar \
+                AddOrReplaceReadGroups \
+                I=mapped_SRR7774156_sorted.bam \
+                O=Final_SRR7774156_sorted_read_groups.bam \
+                RGSM=SRR7774156 \
+                RGLB=SRR7774156 \
+                RGPL=illumina \
+                RGPU=@SRR7774156.1
+```
