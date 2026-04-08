@@ -150,3 +150,9 @@ trimmomatic PE AACAGACATT_384D_B04_SochiN_file1.fastq AACAGACATT_384D_B04_SochiN
                 SLIDINGWINDOW:4:20 \
                 MINLEN:30
 ```
+```
+/scratch/sp66927/raw_data/1_Demultiplex/1_Fastq_R1/AACAGACATT_384D_B04_SochiN_file1.trim.fastq
+```
+```
+AACAGACATT_384D_B04_SochiN_file1un.trim.fastq 
+```
