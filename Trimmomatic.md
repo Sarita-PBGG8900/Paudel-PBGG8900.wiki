@@ -25,6 +25,7 @@ trimmomatic PE -threads 8 \
                 MINLEN:30
 ```
 
+
 ```
 #!/bin/bash
 #SBATCH --job-name=Trimmomatic_TruSeq2PE
