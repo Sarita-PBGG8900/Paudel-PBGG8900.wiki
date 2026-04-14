@@ -175,3 +175,6 @@ awk "BEGIN {printf \"Percentage: %.2f%%\n\", ($gcount/$total)*100}"
 ```
 0.44%
 ```
+```
+scp sp66927@txfer.gacrc.uga.edu:'/scratch/sp66927/final_exam_2026/2_Fastqc_raw/*_fastqc.html' .
+```
