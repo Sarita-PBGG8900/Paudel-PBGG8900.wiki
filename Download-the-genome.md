@@ -1,26 +1,13 @@
-## sweetgum genome link from NCBI
-```
-https://trace.ncbi.nlm.nih.gov/Traces/?run=SRR29334813
-```
-## 
-```
-module spider SRA toolkit
-ml SRA-Toolkit/3.2.0-gompi-2024a
-```
+## download the genome of sweetgum
 
 ```
-prefetch SRR29334813
+https://figshare.com/articles/dataset/Genome_assembly_and_annotation_of_the_American_sweetgum_Liquidambar_styraciflua_/26076514
 ```
 ```
-cd SRR29334813
+ml BWA/0.7.18-GCCcore-13.3.0
+ml SAMtools/1.19.2-GCC-13.2.0
+bwa index Lst.genome.fasta
 ```
 ```
-fasterq-dump --split-files SRR29334813.sra
-```
-Index the reference genome
-```
-bwa index Tcacao_523_v2.Chrom.0.fa
-```
-```
-https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/041/721/615/GCA_041721615.1_ASM4172161v1/
+bwa mem Tcacao_523_v2.Chrom.0.fa trimmed_R1.fastq trimmed_R2.fastq | samtools view -bSh -o SRR7774156_sorted.bam
 ```
