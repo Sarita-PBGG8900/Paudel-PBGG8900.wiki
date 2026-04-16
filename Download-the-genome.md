@@ -9,5 +9,8 @@ ml SAMtools/1.19.2-GCC-13.2.0
 bwa index Lst.genome.fasta
 ```
 ```
+samtools faidx Lst.genome.fasta
+```
+```
 bwa mem Tcacao_523_v2.Chrom.0.fa trimmed_R1.fastq trimmed_R2.fastq | samtools view -bSh -o SRR7774156_sorted.bam
 ```
