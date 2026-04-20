@@ -14,3 +14,10 @@ samtools faidx Lst.genome.fasta
 ```
 bwa mem Tcacao_523_v2.Chrom.0.fa trimmed_R1.fastq trimmed_R2.fastq | samtools view -bSh -o SRR7774156_sorted.bam
 ```
+```
+ml SAMtools/1.6-GCC-11.2.0
+samtools --help
+```
+```
+flagstat: simple stats
+```
