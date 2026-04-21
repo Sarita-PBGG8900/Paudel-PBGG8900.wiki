@@ -144,4 +144,9 @@ echo "Job finished at: $(date)"
 ```
 /scratch/sp66927/raw_data/9_Fastq_Fastp_Trimmed_Part2
 ```
-## Downlaod the tea genome and index
+## Download the tea genome and index
+### Camellia sinensis var. sinensis cultivar Tieguanyin, whole genome shotgun sequencing project
+```
+https://www.ncbi.nlm.nih.gov/nuccore/JAFLEL000000000.1/
+https://www.ncbi.nlm.nih.gov/Traces/wgs/JAFLEL01?display=download
+```
