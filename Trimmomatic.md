@@ -1,4 +1,7 @@
 ```
+git clone /Users/ugawoody/Desktop/PCA/Improved_PCA.pdf
+```
+```
 #!/bin/bash
 #SBATCH --job-name=Trimmomatic_NexteraPE
 #SBATCH --partition=batch
