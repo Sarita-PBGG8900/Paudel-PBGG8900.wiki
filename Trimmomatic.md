@@ -1,5 +1,6 @@
 ```
-git clone /Users/ugawoody/Desktop/PCA/Improved_PCA.pdf
+<img width="1078" height="867" alt="Screenshot 2026-05-03 at 9 22 57 AM" src="https://github.com/user-attachments/assets/37b5a5d5-f097-43a1-affd-92388b6d1cc7" />
+```
 ```
 ```
 #!/bin/bash
